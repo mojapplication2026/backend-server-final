@@ -1,0 +1,226 @@
+{
+  "baseUrl": "http://localhost:<port>/api",
+  "endpoints": [
+    {
+      "name": "Health Check",
+      "method": "GET",
+      "path": "/api/healthcheck",
+      "description": "Check that the server is up and accepting requests.",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        {
+          "status": 200,
+          "body": {
+            "msg": "Server is listening and excepting requests!"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get Current Tasks",
+      "method": "GET",
+      "path": "/api/tasks",
+      "description": "Fetch all current tasks ordered by due date ascending.",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        {
+          "status": 200,
+          "body": {
+            "tasks": [
+              {
+                "task_id": 1,
+                "title": "Example task",
+                "description": "Optional task description",
+                "status": false,
+                "due_date": "2026-05-28T12:15:00.000Z"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get Task By ID",
+      "method": "GET",
+      "path": "/api/tasks/:task_id",
+      "description": "Fetch a single task by its numeric ID.",
+      "parameters": [
+        {
+          "name": "task_id",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "description": "The ID of the task to return."
+        }
+      ],
+      "requestBody": null,
+      "responses": [
+        {
+          "status": 200,
+          "body": {
+            "task": {
+              "task_id": 1,
+              "title": "Example task",
+              "description": "Optional task description",
+              "status": false,
+              "due_date": "2026-05-28T12:15:00.000Z"
+            }
+          }
+        },
+        {
+          "status": 404,
+          "body": {
+            "customErrStatusCode": 404,
+            "customErrMsg": "Error: Could not find what are looking for."
+          }
+        },
+        {
+          "status": 400,
+          "body": {
+            "msg": "Error: Invalid data_type provided."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create New Task",
+      "method": "POST",
+      "path": "/api/tasks",
+      "description": "Insert a new task into the database.",
+      "parameters": [],
+      "requestBody": {
+        "type": "application/json",
+        "schema": {
+          "title": "string",
+          "description": "string (optional)",
+          "status": "boolean",
+          "due_date": "string (ISO date)"
+        },
+        "example": {
+          "title": "Write tests",
+          "description": "Add unit tests for the task API",
+          "status": false,
+          "due_date": "2026-05-28T12:15:24+01:00"
+        }
+      },
+      "responses": [
+        {
+          "status": 201,
+          "body": {
+            "task": {
+              "task_id": 2,
+              "title": "Write tests",
+              "description": "Add unit tests for the task API",
+              "status": false,
+              "due_date": "2026-05-28T12:15:00.000Z"
+            }
+          }
+        },
+        {
+          "status": 400,
+          "body": {
+            "msg": "Error: Malformed request body - You have provided null where values are expected."
+          }
+        },
+        {
+          "status": 400,
+          "body": {
+            "msg": "Error: Invalid data_type provided."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update Task Status",
+      "method": "PATCH",
+      "path": "/api/tasks/:task_id",
+      "description": "Update only the status field of an existing task.",
+      "parameters": [
+        {
+          "name": "task_id",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "description": "The ID of the task to update."
+        }
+      ],
+      "requestBody": {
+        "type": "application/json",
+        "schema": {
+          "status": "boolean"
+        },
+        "example": {
+          "status": true
+        }
+      },
+      "responses": [
+        {
+          "status": 200,
+          "body": {
+            "task": {
+              "task_id": 2,
+              "title": "Write tests",
+              "description": "Add unit tests for the task API",
+              "status": true,
+              "due_date": "2026-05-28T12:15:00.000Z"
+            }
+          }
+        },
+        {
+          "status": 400,
+          "body": {
+            "msg": "Error: Invalid data_type provided.."
+          }
+        },
+        {
+          "status": 400,
+          "body": {
+            "msg": "Error: Invalid request body properties."
+          }
+        },
+        {
+          "status": 404,
+          "body": {
+            "msg": "Error: Could not find what are looking for."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete Task",
+      "method": "DELETE",
+      "path": "/api/tasks/:task_id",
+      "description": "Remove a task by its numeric ID.",
+      "parameters": [
+        {
+          "name": "task_id",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "description": "The ID of the task to delete."
+        }
+      ],
+      "requestBody": null,
+      "responses": [
+        {
+          "status": 204,
+          "body": null
+        },
+        {
+          "status": 404,
+          "body": {
+            "msg": "Error: Could not find what are looking for."
+          }
+        },
+        {
+          "status": 400,
+          "body": {
+            "msg": "Error: Invalid data_type provided."
+          }
+        }
+      ]
+    }
+  ]
+}
